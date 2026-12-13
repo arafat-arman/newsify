@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Newsify
 
-## Getting Started
+News portal with an admin panel. Built with Next.js 16 (App Router, Cache Components), Postgres via Drizzle, Vercel Blob for images and Tiptap for the article editor.
 
-First, run the development server:
+- **Public site:** homepage (featured lead + top grid + latest + category blocks), category pages, articles at `/[category]/[slug]`, breaking-news ticker (24h), full-text search, sitemap, robots, OG tags.
+- **Admin** (`/admin`): email + password login, posts (draft/published, featured, breaking, cover upload, rich text), categories (CRUD, order, "show on home"), users (create, reset password, delete). There is no public signup.
+
+## Local setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # then edit values
+docker run -d --name newsify-db -e POSTGRES_PASSWORD=newsify -e POSTGRES_DB=newsify -p 127.0.0.1:5441:5432 postgres:18   # or use a Neon URL
+npm run db:push                 # create tables
+npm run db:seed                 # first admin (SEED_ADMIN_*) + default categories
+npm run db:seed-demo            # optional: 240 demo posts with photos
+npm run dev                     # http://localhost:3000 — admin at /login
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run check` runs a self-check of the password hashing, slug and HTML-sanitising helpers.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Image upload needs `BLOB_READ_WRITE_TOKEN`. Without it, everything else works and you can paste image URLs instead.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel (free tier)
 
-## Learn More
+1. Push this folder to a GitHub repo and import it at vercel.com/new.
+2. In the Vercel project, open **Storage**:
+   - Add **Neon** (Postgres) from the Marketplace. This sets `DATABASE_URL`.
+   - Add **Blob**. This sets `BLOB_READ_WRITE_TOKEN`.
+3. Add the env var `NEXT_PUBLIC_SITE_URL=https://your-domain`.
+4. Create the tables and seed from your machine, pointing at the Neon URL:
+   ```bash
+   vercel env pull .env.local     # or paste DATABASE_URL into .env.local
+   npm run db:push && npm run db:seed
+   ```
+5. Redeploy. Log in at `/login` with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, then change the password under **Users**.
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Caching:** public pages are cached and tagged `news`. Every admin save calls `updateTag("news")`, so changes show up immediately. Writes made straight to the database (seed scripts, psql) only appear after the cache expires (within about an hour) or after the next admin save or redeploy.
+- **Security:** sessions are random tokens stored hashed in Postgres, in an httpOnly cookie. Passwords use scrypt. An account locks for 15 minutes after 5 failed logins. Every admin page and server action calls `requireUser()`. Article HTML is rendered on the server from Tiptap JSON, and `javascript:` URLs are stripped.
+- **Timezone:** dates are shown in `SITE_TIMEZONE` (`src/lib/format.ts`, default `Asia/Dhaka`).
+- Search `ponytail:` comments for deliberate simplifications and when to upgrade them.
