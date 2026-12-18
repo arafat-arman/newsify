@@ -79,7 +79,7 @@ export async function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-stone-700 py-6 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Newsify. A university project for educational use.</p>
+          <p>© {year} Newsify</p>
           <a href="#top" className="font-medium text-stone-300 hover:text-white hover:underline">Back to top ↑</a>
         </div>
       </div>
