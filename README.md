@@ -13,6 +13,7 @@ cp .env.example .env.local      # then edit values
 docker run -d --name newsify-db -e POSTGRES_PASSWORD=newsify -e POSTGRES_DB=newsify -p 127.0.0.1:5441:5432 postgres:18   # or use a Neon URL
 npm run db:push                 # create tables
 npm run db:seed                 # first admin (SEED_ADMIN_*) + default categories
+npm run db:seed-news            # optional: 59 real news posts, credited (Daily Star summaries + links, Wikinews)
 npm run db:seed-demo            # optional: 240 demo posts with photos
 npm run dev                     # http://localhost:3000 — admin at /login
 ```

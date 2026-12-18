@@ -10,7 +10,8 @@
     "check": "tsx scripts/check.ts",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed.ts",
-    "db:seed-demo": "tsx scripts/seed-demo.ts"
+    "db:seed-demo": "tsx scripts/seed-demo.ts",
+    "db:seed-news": "tsx scripts/seed-news.ts"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.2",
