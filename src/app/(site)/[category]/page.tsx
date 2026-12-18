@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PostItem } from "@/components/post-card";
+import { CategorySkeleton } from "@/components/skeletons";
 import { getCategoryPage } from "@/lib/data";
 
 const pageNum = (v: unknown) => Math.max(1, Number.parseInt(String(v ?? "1"), 10) || 1);
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[category]">): Pr
 
 export default function CategoryPage(props: PageProps<"/[category]">) {
   return (
-    <Suspense fallback={<p className="text-stone-500">Loading…</p>}>
+    <Suspense fallback={<CategorySkeleton />}>
       <CategoryContent {...props} />
     </Suspense>
   );

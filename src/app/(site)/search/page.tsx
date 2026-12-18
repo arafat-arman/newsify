@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PostItem } from "@/components/post-card";
+import { SearchSkeleton } from "@/components/skeletons";
 import { searchPosts } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false } };
 
 export default function SearchPage(props: PageProps<"/search">) {
   return (
-    <Suspense fallback={<p className="text-stone-500">Searching…</p>}>
+    <Suspense fallback={<SearchSkeleton />}>
       <Results {...props} />
     </Suspense>
   );

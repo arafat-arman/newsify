@@ -4,6 +4,7 @@ import type { JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { Placeholder } from "@tiptap/extensions";
 import { useState } from "react";
+import { EditorSkeleton } from "@/components/skeletons";
 import { extensions } from "@/lib/content";
 import { uploadImage } from "@/lib/upload";
 
@@ -18,7 +19,7 @@ export function Editor({ initial, onChange }: { initial: JSONContent; onChange: 
   });
   const [uploading, setUploading] = useState(false);
 
-  if (!editor) return <div className="min-h-80 rounded border border-stone-300 bg-white" />;
+  if (!editor) return <EditorSkeleton />;
   const chain = () => editor.chain().focus();
   const on = (name: string, attrs?: Record<string, unknown>) => editor.isActive(name, attrs);
 

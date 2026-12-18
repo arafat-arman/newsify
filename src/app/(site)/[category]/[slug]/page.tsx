@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { PostItem } from "@/components/post-card";
+import { ArticleSkeleton } from "@/components/skeletons";
 import { extensions } from "@/lib/content";
 import { getPost } from "@/lib/data";
 import { formatDate, postUrl } from "@/lib/format";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function ArticlePage(props: Props) {
   return (
-    <Suspense fallback={<p className="text-stone-500">Loading…</p>}>
+    <Suspense fallback={<ArticleSkeleton />}>
       <Article {...props} />
     </Suspense>
   );

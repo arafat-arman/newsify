@@ -5,8 +5,6 @@ import { getUser } from "@/lib/auth";
 import { logout } from "../login/actions";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
-// Every admin page reads the session cookie, so nothing here can be instant/prerendered.
-export const instant = false;
 
 const nav = [
   { href: "/admin", label: "Posts" },
@@ -30,12 +28,12 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/" target="_blank" className="shrink-0 rounded px-3 py-2 text-stone-500 hover:bg-stone-100">View site ↗</Link>
         </nav>
         <div className="border-t border-stone-200 p-5 text-sm">
-          <Suspense fallback={null}><Me /></Suspense>
+          <Suspense fallback={<div aria-hidden className="h-5 w-28 animate-pulse rounded bg-stone-200 motion-reduce:animate-none" />}><Me /></Suspense>
           <form action={logout}><button className="mt-2 text-stone-500 underline hover:text-stone-900">Log out</button></form>
         </div>
       </aside>
       <div className="flex-1 p-4 md:p-8">
-        <Suspense fallback={<p className="text-stone-500">Loading…</p>}>{children}</Suspense>
+        {children}
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ export function PostItem({ post, variant = "card", showCategory = false }: { pos
       <article>
         {post.coverImage && (
           <Link href={href}>
-            <img src={post.coverImage} alt="" className="aspect-video w-full rounded object-cover" />
+            <img src={post.coverImage} alt="" className="aspect-video w-full rounded bg-stone-200 object-cover" />
           </Link>
         )}
         <h2 className="mt-3 font-serif text-3xl font-bold leading-tight md:text-4xl">
@@ -42,7 +42,7 @@ export function PostItem({ post, variant = "card", showCategory = false }: { pos
         </div>
         {post.coverImage && (
           <Link href={href} className="shrink-0">
-            <img src={post.coverImage} alt="" loading="lazy" className="h-16 w-24 rounded object-cover" />
+            <img src={post.coverImage} alt="" loading="lazy" className="h-16 w-24 rounded bg-stone-200 object-cover" />
           </Link>
         )}
       </article>
@@ -64,7 +64,7 @@ export function PostItem({ post, variant = "card", showCategory = false }: { pos
     <article>
       {post.coverImage && (
         <Link href={href}>
-          <img src={post.coverImage} alt="" loading="lazy" className="aspect-video w-full rounded object-cover" />
+          <img src={post.coverImage} alt="" loading="lazy" className="aspect-video w-full rounded bg-stone-200 object-cover" />
         </Link>
       )}
       <h3 className="mt-2 font-serif text-lg font-bold leading-snug">
