@@ -24,7 +24,20 @@ export default async function PostsAdmin({ searchParams }: PageProps<"/admin">) 
 
   const [rows, [{ total }], cats] = await Promise.all([
     db
-      .select({ post: posts, categoryName: categories.name, categorySlug: categories.slug })
+      .select({
+        // Only what the table shows: article bodies are large and not needed here.
+        post: {
+          id: posts.id,
+          title: posts.title,
+          slug: posts.slug,
+          published: posts.published,
+          featured: posts.featured,
+          breakingAt: posts.breakingAt,
+          updatedAt: posts.updatedAt,
+        },
+        categoryName: categories.name,
+        categorySlug: categories.slug,
+      })
       .from(posts)
       .innerJoin(categories, eq(categories.id, posts.categoryId))
       .where(where)

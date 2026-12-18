@@ -38,6 +38,7 @@ Image upload needs `BLOB_READ_WRITE_TOKEN`. Without it, everything else works an
 
 ## Notes
 
+- **Region:** `vercel.json` runs functions in Singapore (`sin1`), next to the Neon database (`ap-southeast-1`). If the database moves, change the region too, or every admin page gets slow.
 - **Caching:** public pages are cached and tagged `news`. Every admin save calls `updateTag("news")`, so changes show up immediately. Writes made straight to the database (seed scripts, psql) only appear after the cache expires (within about an hour) or after the next admin save or redeploy.
 - **Security:** sessions are random tokens stored hashed in Postgres, in an httpOnly cookie. Passwords use scrypt. An account locks for 15 minutes after 5 failed logins. Every admin page and server action calls `requireUser()`. Article HTML is rendered on the server from Tiptap JSON, and `javascript:` URLs are stripped.
 - **Timezone:** dates are shown in `SITE_TIMEZONE` (`src/lib/format.ts`, default `Asia/Dhaka`).
