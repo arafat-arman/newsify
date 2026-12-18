@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { SiteFooter } from "@/components/site-footer";
 import { getBreaking, getCategories } from "@/lib/data";
 import { postUrl } from "@/lib/format";
 
@@ -24,12 +25,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         <BreakingTicker />
       </Suspense>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">{children}</main>
-      <footer className="mt-12 bg-stone-900 py-10 text-stone-300">
-        <div className="mx-auto max-w-7xl px-4">
-          <p className="font-serif text-2xl font-bold text-white">Newsify</p>
-          <FooterLinks />
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
@@ -47,17 +43,6 @@ async function CategoryNav() {
         ))}
       </ul>
     </nav>
-  );
-}
-
-async function FooterLinks() {
-  const cats = await getCategories();
-  return (
-    <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-      {cats.map((c) => (
-        <li key={c.id}><Link href={`/${c.slug}`} className="hover:text-white">{c.name}</Link></li>
-      ))}
-    </ul>
   );
 }
 
